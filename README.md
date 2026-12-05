@@ -15,5 +15,5 @@ Al abrir la app por primera vez, se salta la configuración de servidor y va dir
 
 ## Descarga
 
-- Página web: `https://dl.karbono.es/libros`
-- Enlace directo APK universal: `https://dl.karbono.es/libros/apk`
+- Página web: `https://app.karbono.es/libros`
+- Enlace directo APK universal: `https://app.karbono.es/libros/apk`
