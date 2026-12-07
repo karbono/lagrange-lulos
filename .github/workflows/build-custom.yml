@@ -40,7 +40,7 @@ jobs:
           if [ -n "$INPUT_TAG" ]; then
             TAG="$INPUT_TAG"
           else
-            TAG=$(curl -fsSL "https://api.github.com/repos/${UPSTREAM_REPO}/releases/latest" | jq -r '.tag_name')
+            TAG=$(gh api "repos/${UPSTREAM_REPO}/releases/latest" --jq .tag_name)
           fi
           test -n "$TAG" && [ "$TAG" != "null" ] || { echo "Failed to resolve upstream tag" >&2; exit 1; }
           printf '%s' "$TAG" | grep -Eq '^v?[0-9]+(\.[0-9]+){1,3}([-.][0-9A-Za-z.]+)?$' || { echo "Invalid upstream tag format" >&2; exit 1; }
